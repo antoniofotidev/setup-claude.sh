@@ -39,7 +39,7 @@ mkdir -p "$HARNESS_DIR"
 cat > "$HARNESS_DIR/Containerfile" <<'EOF'
 FROM node:22-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client ca-certificates && rm -rf /var/lib/apt/lists/*
-RUN npm install -g @anthropic-ai/claude-code
+RUN npm install -g @anthropic-ai/claude-code pnpm
 WORKDIR /work
 ENTRYPOINT ["claude"]
 EOF
