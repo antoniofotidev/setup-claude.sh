@@ -7,7 +7,7 @@ set -euo pipefail
 
 IMAGE="claude-box"
 HARNESS_DIR="$HOME/harness/claude"
-RUN_CMD='podman run -it --rm --security-opt label=disable -e CLAUDE_CONFIG_DIR=/root/.claude -e GIT_CONFIG_GLOBAL=/root/.claude/gitconfig -v "$PWD":/work -v claude-config:/root/.claude -v claude-ssh:/root/.ssh -p 3000:3000 claude-box'
+RUN_CMD='podman run -it --rm --security-opt label=disable -e CLAUDE_CONFIG_DIR=/root/.claude -e GIT_CONFIG_GLOBAL=/root/.claude/gitconfig -v "$PWD":/work -v claude-config:/root/.claude -v claude-ssh:/root/.ssh --network host claude-box'
 
 # 1. Podman
 if ! command -v podman >/dev/null 2>&1; then
